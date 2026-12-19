@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Contreras | Desarrollo backend con Python</title>
+<meta name="description" content="Portafolio de Pablo Contreras, estudiante de Ingeniería en Informática. Proyectos backend con Python, FastAPI y SQLite.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+  --fondo: #eef2f4;
+  --panel: #ffffff;
+  --tinta: #12212b;
+  --suave: #4a5b66;
+  --linea: #c5d0d6;
+  --acento: #0b5c9e;
+  --codigo: #12212b;
+  --codigo-tinta: #dce7ed;
+  --codigo-clave: #8ecbff;
+  --codigo-valor: #ffd66b;
+  --titulos: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", sans-serif;
+  --texto: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0f1a21;
+    --panel: #172630;
+    --tinta: #e6eef2;
+    --suave: #a5b6c0;
+    --linea: #324550;
+    --acento: #8ecbff;
+    --codigo: #081117;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 1.0625rem/1.6 var(--texto);
+}
+.ancho { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--titulos); line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 60ch; }
+a { color: var(--acento); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+.barra strong { font-family: var(--titulos); font-size: 1.125rem; }
+.barra nav { display: flex; gap: 1.25rem; }
+.barra nav a { color: inherit; padding-block: .6rem; text-decoration: none; }
+.barra nav a:hover { text-decoration: underline; }
+
+.inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding-block: 3.5rem 5rem;
+}
+.inicio h1 { font-size: clamp(2.25rem, 5.5vw, 3.75rem); }
+.inicio p { margin-top: 1.25rem; font-size: 1.1875rem; color: var(--suave); }
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 2rem; }
+.boton {
+  background: var(--acento);
+  color: var(--fondo);
+  padding: .75rem 1.25rem;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.boton:hover { text-decoration: underline; }
+
+.respuesta { margin: 0; min-width: 0; }
+.respuesta pre {
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  background: var(--codigo);
+  color: var(--codigo-tinta);
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  font: .9rem/1.65 var(--mono);
+}
+.respuesta .k { color: var(--codigo-clave); }
+.respuesta .v { color: var(--codigo-valor); }
+.respuesta figcaption { margin-top: .75rem; font-size: .9375rem; color: var(--suave); }
+
+main section { padding-block: 4rem; border-top: 1px solid var(--linea); }
+h2 { font-size: clamp(1.625rem, 3.5vw, 2.25rem); }
+h2 + p { margin-top: .75rem; color: var(--suave); }
+
+.detalle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; margin-top: 2rem; }
+.detalle h3 { font-size: 1.1875rem; margin-bottom: .75rem; }
+.detalle ul { margin: 0; padding-left: 1.2rem; }
+.detalle li + li { margin-top: .5rem; }
+.enlace { margin-top: 2rem; font-weight: 600; }
+
+.lista { list-style: none; margin: 2rem 0 0; padding: 0; }
+.lista li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, .7fr);
+  gap: .25rem 2rem;
+  align-items: baseline;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--linea);
+}
+.lista li:last-child { border-bottom: 1px solid var(--linea); }
+.lista h3 { font-size: 1.1875rem; }
+.lista span { color: var(--suave); font-size: .9375rem; }
+
+.sitios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.sitios a {
+  display: block;
+  padding: 1.5rem;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  text-decoration: none;
+}
+.sitios a:hover { border-color: var(--acento); }
+.sitios h3 { font-size: 1.375rem; color: var(--acento); text-decoration: underline; text-underline-offset: .2em; }
+.sitios p { margin-top: .5rem; }
+
+footer { padding-block: 3rem; border-top: 1px solid var(--linea); }
+footer p + p { margin-top: .5rem; color: var(--suave); }
+
+@media (max-width: 48rem) {
+  .inicio, .detalle { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .inicio { padding-block: 2rem 3.5rem; }
+  main section { padding-block: 3rem; }
+  .lista li { grid-template-columns: minmax(0, 1fr); }
+  .respuesta pre { font-size: .8125rem; padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="ancho barra">
+  <strong>Pablo Contreras</strong>
+  <nav aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#web">Web</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main class="ancho">
+  <div class="inicio">
+    <div>
+      <h1>Desarrollo backend con Python</h1>
+      <p>Soy Pablo Contreras, estudiante de Ingeniería en Informática. Aprendo construyendo proyectos con bases de datos, validaciones y pruebas automáticas.</p>
+      <div class="acciones">
+        <a class="boton" href="https://github.com/pablo-backend/api-sistema-pedidos">Ver la API de pedidos</a>
+        <a href="https://github.com/pablo-backend">Mi GitHub</a>
+      </div>
+    </div>
+    <figure class="respuesta">
+<pre tabindex="0" aria-label="Ejemplo de respuesta de la API"><code>POST /pedidos  201
+
+{
+  <span class="k">"id"</span>: <span class="v">1</span>,
+  <span class="k">"estado"</span>: <span class="v">"pendiente"</span>,
+  <span class="k">"total"</span>: <span class="v">30000</span>,
+  <span class="k">"productos"</span>: [{
+    <span class="k">"nombre"</span>: <span class="v">"Teclado"</span>,
+    <span class="k">"cantidad"</span>: <span class="v">2</span>,
+    <span class="k">"precio_unitario"</span>: <span class="v">15000</span>
+  }]
+}</code></pre>
+      <figcaption>Respuesta de mi API al crear un pedido (resumida).</figcaption>
+    </figure>
+  </div>
+
+  <section id="proyectos">
+    <h2>API de pedidos</h2>
+    <p>Usuarios, productos y pedidos, con permisos y control de stock. Hecha con Python, FastAPI y SQLite.</p>
+    <div class="detalle">
+      <div>
+        <h3>Qué hace</h3>
+        <ul>
+          <li>Registra usuarios y maneja sus sesiones.</li>
+          <li>Separa lo que puede hacer un cliente de lo que puede hacer un administrador.</li>
+          <li>Calcula el total de cada pedido y descuenta el stock.</li>
+          <li>Devuelve el stock cuando se cancela un pedido.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cómo está resuelta</h3>
+        <ul>
+          <li>Cada pedido se guarda completo o no se guarda, gracias a las transacciones.</li>
+          <li>Las contraseñas se almacenan con scrypt, nunca en texto legible.</li>
+          <li>Una prueba simula compras simultáneas para comprobar que no se venda de más.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="enlace"><a href="https://github.com/pablo-backend/api-sistema-pedidos">Ver el código de la API</a></p>
+  </section>
+
+  <section aria-labelledby="titulo-otros">
+    <h2 id="titulo-otros">Más proyectos en Python</h2>
+    <p>Programas para la terminal, con instrucciones para ejecutarlos.</p>
+    <ul class="lista">
+      <li><h3><a href="https://github.com/pablo-backend/gestor-clientes-ventas-python">Gestor de clientes y ventas</a></h3><p>Registra clientes y ventas, y calcula cuánto ha comprado cada uno.</p><span>Python, SQLite</span></li>
+      <li><h3><a href="https://github.com/pablo-backend/todo-app-python">App de tareas</a></h3><p>Crea, completa y elimina tareas que se conservan al cerrar el programa.</p><span>Python, SQLite</span></li>
+      <li><h3><a href="https://github.com/pablo-backend/generador-contrasenas-python">Generador de contraseñas</a></h3><p>Crea contraseñas difíciles de predecir, con largo y caracteres a elección.</p><span>Python</span></li>
+      <li><h3><a href="https://github.com/pablo-backend/juego-ahorcado-python">Ahorcado</a></h3><p>El juego clásico, con palabras en español y manejo de tildes y ñ.</p><span>Python</span></li>
+      <li><h3><a href="https://github.com/pablo-backend/piedra-papel-tijera-python">Piedra, papel o tijera</a></h3><p>Partidas contra la computadora, con marcador.</p><span>Python</span></li>
+      <li><h3><a href="https://github.com/pablo-backend/calculadora-python">Calculadora</a></h3><p>Las cuatro operaciones básicas, con control de la división por cero.</p><span>Python</span></li>
+    </ul>
+  </section>
+
+  <section id="web">
+    <h2>En la web</h2>
+    <div class="sitios">
+      <a href="https://superlative-creponne-1e1608.netlify.app"><h3>TrigoApp</h3><p>Aplicación para aprender trigonometría.</p></a>
+      <a href="https://serviciotecnicop.netlify.app"><h3>Servicio técnico</h3><p>Sitio de mi servicio de computadores en Curicó.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="ancho">
+    <h2>Contacto</h2>
+    <p>Me encuentras en GitHub como <a href="https://github.com/pablo-backend">pablo-backend</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
